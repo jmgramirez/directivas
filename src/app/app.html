@@ -4,4 +4,14 @@
   <hr />
 
   <app-autenticacion />
+
+  <!--<div *ngIf="isAdmin()" class="contenido-protegido">
+    <p>Solo los administradores pueden ver este contenido.</p>
+  </div> !-->
+  <ng-template appAutenticacion="admin">
+    <p >Solo los administradores pueden ver este contenido.</p>
+
+  </ng-template>
+  
+
 </main>

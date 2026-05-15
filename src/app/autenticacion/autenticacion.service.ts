@@ -7,8 +7,8 @@ import { Permiso } from './autenticacion.model';
 })
 export class AutenticacionService {
   permisoActivo = signal<Permiso>('invitado');
-
   autenticar(email: string, clave: string) {
+    console.log('Permiso activo al iniciar:', this.permisoActivo());
     console.log(email, clave);
     if (email === 'admin@ejemplo.com' && clave === 'admin') {
       this.permisoActivo.set('admin');
@@ -17,6 +17,7 @@ export class AutenticacionService {
     } else {
       this.permisoActivo.set('invitado');
     }
+    console.log('Permiso activo:', this.permisoActivo());
   }
 
   salir() {
